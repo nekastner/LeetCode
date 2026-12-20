@@ -1,0 +1,4 @@
+# LeetCode dictates its own naming style, so names are not checked here.
+# Everything else comes from the global config.
+InheritParentConfig: true
+Checks: '-readability-identifier-naming'
