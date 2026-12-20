@@ -20,6 +20,7 @@ add_library(LeetCodeSolutions STATIC
 	83.c
 	149.c
 	160.c
+	203.c
 	231.c
 	326.c
 	342.c
