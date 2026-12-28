@@ -1,38 +1,50 @@
 #include <stdlib.h>
 #include <string.h>
 
-// TODO: review
+static inline char chr_to_int(char x);
+static inline char int_to_chr(char x);
 
 char *addBinary(const char *a, const char *b)
 {
-	const size_t a_len     = strlen(a);
-	const size_t b_len     = strlen(b);
-	const size_t c_len     = (a_len >= b_len ? a_len : b_len) + 1;
-	char        *c         = malloc(c_len + 1);
-	c[c_len]               = '\0';
-	unsigned char transfer = 0; // var to save transfer in calculation
-	for (int i = 0; i < c_len; i++)
+	size_t a_len = strlen(a);
+	size_t b_len = strlen(b);
+
+	const size_t sum_len = (a_len > b_len ? a_len : b_len) + 1;
+	char        *sum     = malloc(sum_len + 1);
+
+	sum[sum_len] = '\0';
+
+	int carry = 0;
+	for (size_t i = sum_len; i-- > 0;)
 	{
-		// calc indexes for a and b from behind
-		const int a_i = (int)a_len - 1 - i;
-		const int b_i = (int)b_len - 1 - i;
-		const int c_i = (int)c_len - 1 - i;
-		// get values
-		const unsigned char a_val = (a_i >= 0) ? a[a_i] - '0' : 0;
-		const unsigned char b_val = (b_i >= 0) ? b[b_i] - '0' : 0;
-		// calc
-		const unsigned char sum = a_val + b_val + transfer;
-		transfer                = sum / 2;
-		c[c_i]                  = (char)((sum % 2) + '0');
+		int column_sum = carry;
+		if (a_len > 0)
+		{
+			column_sum += chr_to_int(a[--a_len]);
+		}
+		if (b_len > 0)
+		{
+			column_sum += chr_to_int(b[--b_len]);
+		}
+		sum[i] = int_to_chr((char)(column_sum & 1));
+		carry  = column_sum >> 1;
 	}
-	// check start of actual value
-	int start_index = 0;
-	for (int i = 0; i < c_len - 1; i++)
-	{ // leave at least one 0, to not remove the whole result
-		if (c[i] != '0') break;
-		start_index++;
+
+	bool has_leading_zero = sum[0] == '0';
+	if (has_leading_zero)
+	{
+		memmove(sum, sum + 1, sum_len);
 	}
-	memmove(c, c + start_index, strlen(c + start_index) + 1);
-	// return result
-	return c;
+
+	return sum;
+}
+
+static inline char chr_to_int(char x)
+{
+	return (char)(x - '0');
+}
+
+static inline char int_to_chr(char x)
+{
+	return (char)(x + '0');
 }
