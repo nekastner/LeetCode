@@ -4,6 +4,7 @@ struct ListNode
 	struct ListNode *next;
 };
 
+
 struct ListNode *removeElements(struct ListNode *head, int val)
 {
 	/* Remove all nodes with invalid values.

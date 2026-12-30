@@ -1,5 +1,6 @@
 // TODO : solve
 
+
 int arrangeCoins(int n)
 {
 	(void)n;

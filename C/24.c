@@ -1,15 +1,20 @@
 #include <string.h>
 
+
 struct ListNode
 {
 	int              val;
 	struct ListNode *next;
 };
 
+
 static struct ListNode *swapPairs(struct ListNode *head)
 {
 	// if there is no valid pair of nodes
-	if (head == NULL || head->next == NULL) { return head; }
+	if (head == NULL || head->next == NULL)
+	{
+		return head;
+	}
 
 	// create head mock so there is a pre pair node for the first pair
 	struct ListNode head_mock;
@@ -18,7 +23,8 @@ static struct ListNode *swapPairs(struct ListNode *head)
 
 	// start iterating over node pairs
 	struct ListNode *pre_pair_node = &head_mock;
-	while (pre_pair_node != NULL && pre_pair_node->next != NULL && pre_pair_node->next->next != NULL)
+	while (pre_pair_node != NULL && pre_pair_node->next != NULL &&
+	       pre_pair_node->next->next != NULL)
 	{
 		// buffer addresses of both pair nodes
 		struct ListNode *pair_node_1 = pre_pair_node->next;

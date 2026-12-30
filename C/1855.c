@@ -1,5 +1,6 @@
 // TODO: solve
 
+
 int maxDistance(const int *nums1, const int nums1Size, const int *nums2, const int nums2Size)
 {
 	(void)nums1;

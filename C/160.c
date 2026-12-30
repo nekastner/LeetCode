@@ -4,6 +4,7 @@ struct ListNode
 	struct ListNode *next;
 };
 
+
 struct ListNode *getIntersectionNode(struct ListNode *headA, struct ListNode *headB)
 {
 	if (headA == nullptr || headB == nullptr)

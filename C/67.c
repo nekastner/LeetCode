@@ -1,8 +1,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+
 static inline char chr_to_int(char x);
 static inline char int_to_chr(char x);
+
 
 char *addBinary(const char *a, const char *b)
 {
@@ -38,6 +40,7 @@ char *addBinary(const char *a, const char *b)
 
 	return sum;
 }
+
 
 static inline char chr_to_int(char x)
 {
